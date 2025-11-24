@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>Base de conhecimento</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏁</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="header-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Base de conhecimento</h1>
+        <div class="search-container">
+            <input type="text" id="search-input" oninput="iniciarBusca()" placeholder="Pesquisar..." />
+            <button id="botao-busca">Buscar</button>
+        </div>
+    </header>
+    <main>
+        <div class="section-header">
+            <h2>Lendas da F1</h2>
+            <div class="sort-container">
+                <span>Ordenar por:</span>
+                <button onclick="ordenarPilotos('vitorias')">Vitórias</button>
+                <button onclick="ordenarPilotos('campeonatos')">Campeonatos</button>
+            </div>
+        </div>
+        <section class="card-container">
+        </section>
+        <h2 class="section-title">Circuitos Lendários</h2>
+        <section class="track-container card-container"></section>
+    </main>
+    <footer class="footer">
+        <ul class="footer-links">
+            <li>
+                <a href="https://github.com/Druthy1227">GitHub</a>
+            </li>
+            <li>
+                <a href="https://www.linkedin.com/in/luiz-neves1227">LinkedIn</a>
+            </li>
+            <li>
+                <button id="show-chart-btn">Gráfico de Títulos</button>
+            </li>
+        </ul>
+    </footer>
+
+    <!-- Estrutura do Pop-up (Modal) -->
+    <div id="chart-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-chart-btn" class="modal-close-btn">&times;</button>
+            <h2>Campeonatos por Nacionalidade</h2>
+            <canvas id="championshipsChart"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

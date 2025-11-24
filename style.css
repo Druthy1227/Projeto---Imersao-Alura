@@ -1,0 +1,336 @@
+/* --- Reset Básico e Configurações Globais --- */
+:root {
+    --f1-red: #FF1801;
+    --dark-bg: #101010;
+    --card-bg: #1a1a1a;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --border-color: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Exo 2', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* --- Header e Barra de Busca --- */
+header {
+    background-color: var(--card-bg);
+    padding: 1.5rem 5%;
+    border-bottom: 2px solid var(--f1-red);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#search-input {
+    background-color: var(--dark-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 0.75rem 1rem;
+    color: var(--text-primary);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1rem;
+    min-width: 250px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: var(--f1-red);
+    box-shadow: 0 0 10px rgba(255, 24, 1, 0.5);
+}
+
+#botao-busca {
+    background-color: var(--f1-red);
+    border: none;
+    border-radius: 5px;
+    padding: 0.75rem 1.5rem;
+    color: #fff;
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#botao-busca:hover {
+    background-color: #d11400;
+}
+
+/* --- Conteúdo Principal e Cards --- */
+main {
+    padding: 2rem 5%;
+    padding-bottom: 8rem; /* Adiciona espaço no final para o rodapé fixo não cobrir o conteúdo */
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-header h2, .section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    border-left: 4px solid var(--f1-red);
+    padding-left: 1rem;
+}
+
+.section-title {
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.sort-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sort-container span {
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.sort-container button {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Exo 2', sans-serif;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.sort-container button:hover {
+    background-color: var(--dark-bg);
+    border-color: var(--f1-red);
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--f1-red);
+}
+
+.card-flag-icon {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 50px;
+    height: 50px;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    transition: border-color 0.3s ease;
+    object-fit: cover; /* Garante que a imagem preencha o círculo sem distorcer */
+    background-color: var(--dark-bg); /* Cor de fundo caso a imagem demore a carregar */
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--f1-red);
+    margin-bottom: 0.5rem;
+}
+.track-status {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    background-color: var(--f1-red);
+    color: #fff;
+    padding: 0.3rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 8px 0 8px 0;
+}
+
+.pilot-status {
+    /* Reutilizando o estilo do track-status */
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    background-color: var(--f1-red);
+    color: #fff;
+    padding: 0.3rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 8px 0 8px 0;
+}
+
+.pilot-status.status-aposentado {
+    background-color: var(--text-secondary);
+    color: var(--dark-bg);
+}
+
+.pilot-status.status-falecido {
+    background-color: var(--dark-bg);
+    border: 1px solid var(--border-color);
+}
+
+.card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.card p strong {
+    color: var(--text-primary);
+    font-weight: 400;
+}
+
+/* --- Footer --- */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--card-bg);
+    text-align: center;
+    padding: 1.5rem 5%;
+    border-top: 2px solid var(--f1-red);
+    z-index: 900; /* Garante que o rodapé fique acima do conteúdo */
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--f1-red);
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-container {
+        width: 100%;
+    }
+
+    #search-input {
+        width: 100%;
+    }
+}
+
+/* --- Estilos do Pop-up (Modal) --- */
+#show-chart-btn {
+    background-color: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    padding: 0;
+}
+
+#show-chart-btn:hover {
+    color: var(--f1-red);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+    border-top: 4px solid var(--f1-red);
+}
+
+.modal-content h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 2rem;
+    cursor: pointer;
+}
